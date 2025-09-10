@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Dieta Diária</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <!-- Imagem Motivacional do Dia -->
+    <div class="daily-motivation">
+        <img id="daily-image" src="" alt="Motivação do dia">
+        <p>Tu não vai falhar hoje</p>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <img src="diogo.png" alt="avatar">
+            <h1> Minha Dieta Diária</h1>
+            <div class="date-info" id="currentDate"></div>
+        </div>
+
+        <div class="profile-info">
+            <div class="profile-grid">
+                <div class="profile-item">
+                    <strong>Perfil</strong>
+                    Diogo, 25 anos
+                </div>
+                <div class="profile-item">
+                    <strong>Peso/Altura</strong>
+                    96 kg / 185 cm
+                </div>
+                <div class="profile-item">
+                    <strong>TDEE</strong>
+                    ~2.750 kcal
+                </div>
+                <div class="profile-item">
+                    <strong>Meta Diária</strong>
+                    1.800 - 1.900 kcal
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Treino Matinal -->
+            <div class="schedule-info">
+                <h2>📅 Programação do Dia</h2>
+                <div class="schedule-item">
+                    <span class="schedule-time">🏋️ 08:00 - 12:00</span>
+                    <span class="schedule-activity">Treino Matinal</span>
+                </div>
+            </div>
+
+            <!-- Pré-Treino -->
+            <div class="meal-section">
+                <div class="meal-header" onclick="toggleMeal('pre-workout')">
+                    <div class="meal-info">
+                        <div class="meal-title">🥚 Pré-Treino (Opcional)</div>
+                        <div class="meal-time">⏰ 07:15 - 07:30 (30-45 min antes do treino)</div>
+                    </div>
+                    <div class="meal-controls">
+                        <div class="meal-status" id="pre-workout-status">Pendente</div>
+                        <button class="complete-meal-btn" onclick="toggleMealComplete('pre-workout', event)">✓</button>
+                        <span class="toggle-arrow">▼</span>
+                    </div>
+                </div>
+                <div class="meal-content" id="pre-workout-content">
+                    <div class="foods-list">
+                        <div class="food-item" data-protein="12" data-carbs="0" data-fat="10" data-calories="140">
+                            <div class="food-details">
+                                <div class="food-name">2 ovos cozidos</div>
+                                <div class="food-macros">Proteína: 12g | Carboidratos: 0g | Gordura: 10g | Calorias: 140</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="meal-section">
+                <div class="meal-header" onclick="toggleMeal('meal1')">
+                    <div class="meal-info">
+                        <div class="meal-title">🍳 Refeição 1: Pós-Treino / Café da Manhã</div>
+                        <div class="meal-time">⏰ 12:30 - 13:00 (Até 1h após o treino)</div>
+                    </div>
+                    <div class="meal-controls">
+                        <div class="meal-status" id="meal1-status">Pendente</div>
+                        <button class="complete-meal-btn" onclick="toggleMealComplete('meal1', event)">✓</button>
+                        <span class="toggle-arrow">▼</span>
+                    </div>
+                </div>
+                <div class="meal-content" id="meal1-content">
+                    <div class="foods-list">
+                        <div class="food-item" data-protein="28" data-carbs="0" data-fat="20" data-calories="280">
+                            <div class="food-details">
+                                <div class="food-name">4 ovos inteiros (mexidos ou cozidos)</div>
+                                <div class="food-macros">Proteína: 28g | Carboidratos: 0g | Gordura: 20g | Calorias: 280</div>
+                            </div>
+                        </div>
+                        <div class="food-item" data-protein="4" data-carbs="55" data-fat="0" data-calories="220">
+                            <div class="food-details">
+                                <div class="food-name">200g de arroz branco (peso cozido)</div>
+                                <div class="food-macros">Proteína: 4g | Carboidratos: 55g | Gordura: 0g | Calorias: 220</div>
+                            </div>
+                        </div>
+                        <div class="food-item" data-protein="42" data-carbs="0" data-fat="8" data-calories="240">
+                            <div class="food-details">
+                                <div class="food-name">150g de filé de frango (grelhado ou desfiado)</div>
+                                <div class="food-macros">Proteína: 42g | Carboidratos: 0g | Gordura: 8g | Calorias: 240</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="meal-section">
+                <div class="meal-header" onclick="toggleMeal('meal2')">
+                    <div class="meal-info">
+                        <div class="meal-title">🍽️ Refeição 2: Almoço</div>
+                        <div class="meal-time">⏰ 17:00 - 18:00 (4-5 horas depois)</div>
+                    </div>
+                    <div class="meal-controls">
+                        <div class="meal-status" id="meal2-status">Pendente</div>
+                        <button class="complete-meal-btn" onclick="toggleMealComplete('meal2', event)">✓</button>
+                        <span class="toggle-arrow">▼</span>
+                    </div>
+                </div>
+                <div class="meal-content" id="meal2-content">
+                    <div class="foods-list">
+                        <div class="food-item" data-protein="56" data-carbs="0" data-fat="11" data-calories="320">
+                            <div class="food-details">
+                                <div class="food-name">200g de filé de frango (grelhado)</div>
+                                <div class="food-macros">Proteína: 56g | Carboidratos: 0g | Gordura: 11g | Calorias: 320</div>
+                            </div>
+                        </div>
+                        <div class="food-item" data-protein="3" data-carbs="45" data-fat="0" data-calories="180">
+                            <div class="food-details">
+                                <div class="food-name">150g de arroz branco (peso cozido)</div>
+                                <div class="food-macros">Proteína: 3g | Carboidratos: 45g | Gordura: 0g | Calorias: 180</div>
+                            </div>
+                        </div>
+                        <div class="food-item" data-protein="2" data-carbs="5" data-fat="0" data-calories="25">
+                            <div class="food-details">
+                                <div class="food-name">Salada de folhas e vegetais à vontade</div>
+                                <div class="food-macros">Proteína: 2g | Carboidratos: 5g | Gordura: 0g | Calorias: 25</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="meal-section">
+                <div class="meal-header" onclick="toggleMeal('meal3')">
+                    <div class="meal-info">
+                        <div class="meal-title">🌙 Refeição 3: Jantar</div>
+                        <div class="meal-time">⏰ 20:00 - 21:00 (Última refeição do dia)</div>
+                    </div>
+                    <div class="meal-controls">
+                        <div class="meal-status" id="meal3-status">Pendente</div>
+                        <button class="complete-meal-btn" onclick="toggleMealComplete('meal3', event)">✓</button>
+                        <span class="toggle-arrow">▼</span>
+                    </div>
+                </div>
+                <div class="meal-content" id="meal3-content">
+                    <div class="foods-list">
+                        <div class="food-item" data-protein="70" data-carbs="0" data-fat="14" data-calories="400">
+                            <div class="food-details">
+                                <div class="food-name">250g de filé de frango (grelhado ou cozido)</div>
+                                <div class="food-macros">Proteína: 70g | Carboidratos: 0g | Gordura: 14g | Calorias: 400</div>
+                            </div>
+                        </div>
+                        <div class="food-item" data-protein="5" data-carbs="15" data-fat="0" data-calories="80">
+                            <div class="food-details">
+                                <div class="food-name">Vegetais cozidos no vapor (brócolis, couve-flor, vagem)</div>
+                                <div class="food-macros">Proteína: 5g | Carboidratos: 15g | Gordura: 0g | Calorias: 80</div>
+                            </div>
+                        </div>
+                        <div class="food-item" data-protein="7" data-carbs="0" data-fat="0" data-calories="30">
+                            <div class="food-details">
+                                <div class="food-name">2 claras de ovos cozidas (opcional)</div>
+                                <div class="food-macros">Proteína: 7g | Carboidratos: 0g | Gordura: 0g | Calorias: 30</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="macros-summary">
+            <h2 style="text-align: center; margin-bottom: 20px;">📊 Resumo dos Macros</h2>
+            <div class="macros-grid">
+                <div class="macro-card">
+                    <div class="macro-name">🔥 Calorias</div>
+                    <div class="macro-progress">
+                        <div class="macro-progress-bar calories-bar" id="calories-bar"></div>
+                    </div>
+                    <div class="macro-numbers">
+                        <span id="calories-consumed">0</span> / <span id="calories-total">1990</span>
+                    </div>
+                    <div>Restam: <span id="calories-remaining">1990</span></div>
+                </div>
+                <div class="macro-card">
+                    <div class="macro-name">🥩 Proteína</div>
+                    <div class="macro-progress">
+                        <div class="macro-progress-bar protein-bar" id="protein-bar"></div>
+                    </div>
+                    <div class="macro-numbers">
+                        <span id="protein-consumed">0</span>g / <span id="protein-total">232</span>g
+                    </div>
+                    <div>Restam: <span id="protein-remaining">232</span>g</div>
+                </div>
+                <div class="macro-card">
+                    <div class="macro-name">🍞 Carboidratos</div>
+                    <div class="macro-progress">
+                        <div class="macro-progress-bar carbs-bar" id="carbs-bar"></div>
+                    </div>
+                    <div class="macro-numbers">
+                        <span id="carbs-consumed">0</span>g / <span id="carbs-total">120</span>g
+                    </div>
+                    <div>Restam: <span id="carbs-remaining">120</span>g</div>
+                </div>
+                <div class="macro-card">
+                    <div class="macro-name">🥑 Gordura</div>
+                    <div class="macro-progress">
+                        <div class="macro-progress-bar fat-bar" id="fat-bar"></div>
+                    </div>
+                    <div class="macro-numbers">
+                        <span id="fat-consumed">0</span>g / <span id="fat-total">80</span>g
+                    </div>
+                    <div>Restam: <span id="fat-remaining">80</span>g</div>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <button class="reset-btn" onclick="resetDay()">🔄 Reiniciar Dia</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
